@@ -6,7 +6,7 @@
 
 A small menu bar app that shows one number: how many page views your site has had. Click it for visits, when it last updated, and a link to the full dashboard. It reads from [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), which is free, uses no cookies, and works on any site (GitHub Pages, Netlify, your own server), whether or not the domain is on Cloudflare.
 
-macOS 14+ · Swift · no dependencies
+**[Download](https://github.com/Mayukh-D/siteviews/releases/latest)** · macOS 14+ · Swift · no dependencies
 
 ## Why I built it
 
@@ -21,6 +21,12 @@ I added analytics to my portfolio, [mayukhdas.com](https://mayukhdas.com), and c
 | **A total that keeps counting** | Cloudflare keeps about six months of data. SiteViews counts week by week and saves each finished week on your Mac, so the total keeps growing after Cloudflare drops older data. |
 | **Careful setup** | It checks your token with Cloudflare before saving it, and tells you if you pasted the Web Analytics snippet instead of an API token (an easy mix-up, since both are called "token"). |
 
+## Install
+
+Download `SiteViews-<version>.zip` from [Releases](https://github.com/Mayukh-D/siteviews/releases/latest), unzip it, and move **SiteViews.app** to Applications.
+
+The app is not notarized (it is ad-hoc signed, without an Apple Developer account), so the first time you open it macOS will say it can't check it. Open **System Settings › Privacy & Security**, scroll down, and click **Open Anyway**. If you'd rather not, build it yourself (below).
+
 ## Set up
 
 1. **Add Web Analytics to your site.** In the Cloudflare dashboard, open **Web Analytics**, add your site, and paste the script tag it gives you into your pages.
@@ -34,7 +40,7 @@ I added analytics to my portfolio, [mayukhdas.com](https://mayukhdas.com), and c
 
 The token is read-only. It's stored in `~/Library/Application Support/SiteViews/cloudflare-token`, readable only by your user, and sent only to Cloudflare's API.
 
-## Build
+## Build from source
 
 ```bash
 git clone https://github.com/Mayukh-D/siteviews.git

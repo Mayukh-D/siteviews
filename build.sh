@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 APP=build/SiteViews.app
 rm -rf "$APP"; mkdir -p "$APP/Contents/MacOS"
 cp Info.plist "$APP/Contents/"
+mkdir -p "$APP/Contents/Resources" && cp Resources/SiteViews.icns "$APP/Contents/Resources/"
 swiftc -O -parse-as-library Sources/*.swift -o "$APP/Contents/MacOS/SiteViews" \
   -framework SwiftUI -framework ServiceManagement
 codesign --force --sign - "$APP"
