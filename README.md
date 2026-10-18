@@ -2,6 +2,8 @@
 
 **Your website's total page views, in the Mac menu bar.**
 
+<p align="center"><img src="docs/images/panel.png" width="420" alt="SiteViews in the menu bar showing 3 views, with its panel open: views, visits since the start date, last update, Refresh and Dashboard"></p>
+
 A small menu bar app that shows one number: how many page views your site has had. Click it for visits, when it last updated, and a link to the full dashboard. It reads from [Cloudflare Web Analytics](https://www.cloudflare.com/web-analytics/), which is free, uses no cookies, and works on any site (GitHub Pages, Netlify, your own server), whether or not the domain is on Cloudflare.
 
 macOS 14+ · Swift · no dependencies
