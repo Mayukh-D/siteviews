@@ -23,7 +23,8 @@ struct Site: Equatable {
     static func clear() { ["host", "account", "since"].forEach(d.removeObject) }
 
     var dashboard: URL { URL(string: "https://dash.cloudflare.com/\(account)/web-analytics")! }
-    var cacheKey: String { "weeklyTotals.\(host).\(Int(since.timeIntervalSince1970))" }
+    // ".human" marks totals counted without bots; older caches included them.
+    var cacheKey: String { "weeklyTotals.\(host).\(Int(since.timeIntervalSince1970)).human" }
 }
 
 /// Reads page views for the site from Cloudflare Web Analytics (GraphQL API).
@@ -103,7 +104,8 @@ final class Stats: ObservableObject {
         let gql = """
         query($acc: String!, $from: Time!, $to: Time!, $host: String!) {
           viewer { accounts(filter: { accountTag: $acc }) {
-            rumPageloadEventsAdaptiveGroups(limit: 1, filter: { datetime_geq: $from, datetime_lt: $to, requestHost: $host }) {
+            rumPageloadEventsAdaptiveGroups(limit: 1, filter: { datetime_geq: $from, datetime_lt: $to, requestHost: $host,
+              userAgentBrowser_notin: ["Unknown", "ChromeHeadless", "HeadlessChrome"] }) {
               count
               sum { visits }
             }
